@@ -4,19 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f2eb" />
-    <meta name="description" content="Herrería arquitectónica a medida del Taller de Herrería y Soldadura Industrial del Noroeste, dirigido por Celso David Benavidez Ochoa." />
-    <title>Herrería Arquitectónica a Medida | Taller del Noroeste</title>
+    <meta name="description" content="Herrería arquitectónica a medida del SOLDANOR · Soldadura del Noroeste, dirigido por Celso David Benavidez Ochoa." />
+    <title>Herrería Arquitectónica a Medida | SOLDANOR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/soldanor-icon.png" />
     <link rel="stylesheet" href="styles.css" />
     <script src="business-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="page-residential">
-    <div class="identity-bar"><span>Taller de Herrería y Soldadura Industrial del Noroeste</span><span>Dirigido por Celso David Benavidez Ochoa</span></div>
+    <div class="identity-bar"><span>SOLDANOR · Soldadura del Noroeste</span><span>Dirigido por Celso David Benavidez Ochoa</span></div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Taller de Herrería y Soldadura Industrial del Noroeste, inicio"><span class="brand-mark" aria-hidden="true">TS</span><span>TALLER <span class="brand-light">DE SOLDADURA</span></span></a>
+      <a class="brand" href="index.html" aria-label="SOLDANOR, inicio"><img class="soldanor-brand-logo" src="assets/soldanor-logo.svg" alt="SOLDANOR · Soldadura del Noroeste" /></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
         <a href="index.html">Inicio</a><a href="industrial.html">Industrial</a><a href="residencial.html">Residencial</a><a href="#catalogo">Catálogo</a><a href="#proceso">Proceso</a><a class="nav-cta" href="#cotizar">Diseñar mi proyecto <span aria-hidden="true">↗</span></a>
@@ -25,7 +26,7 @@
 
     <main class="residential-main">
       <section class="residential-hero">
-        <div class="residential-hero-image" role="img" aria-label="Fachada residencial contemporánea como inspiración de herrería arquitectónica para el Taller de Herrería y Soldadura Industrial del Noroeste"></div>
+        <div class="residential-hero-image" role="img" aria-label="Fachada residencial contemporánea como inspiración de herrería arquitectónica para el SOLDANOR · Soldadura del Noroeste"></div>
         <div class="residential-hero-shade"></div>
         <div class="residential-hero-content section-wrap">
           <p class="eyebrow"><span class="eyebrow-line"></span> HERRERÍA ARQUITECTÓNICA · DISEÑO A MEDIDA</p>
@@ -117,8 +118,8 @@
           <div class="residential-quiz-intro">
             <p class="eyebrow"><span class="eyebrow-line"></span> COTIZACIÓN RESIDENCIAL</p>
             <h2>Tu idea empieza<br />con <span>tres pasos.</span></h2>
-            <p>Cuéntanos qué buscas y dónde se instalaría. Prepararemos un mensaje para abrir WhatsApp con tu solicitud; no es un cálculo automático de precio.</p>
-            <span class="quiz-privacy">La información no se guarda en esta página. Al continuar, el mensaje incluirá el número que indiques y tú podrás revisarlo antes de enviarlo.</span>
+            <p>Cuéntanos qué buscas y dónde se instalaría. Al final podrás enviar tu solicitud por correo o preparar un mensaje de WhatsApp. El precio se define después de revisar el proyecto.</p>
+            <span class="quiz-privacy">Usaremos los datos únicamente para atender y dar seguimiento a tu solicitud de cotización.</span>
           </div>
           <form class="residential-quiz residential-quiz-three" data-lead-form="residential">
             <div class="quiz-progress"><span class="quiz-progress-bar"></span><span class="quiz-step-label">Paso 1 de 3</span></div>
@@ -150,8 +151,9 @@
               <input id="telefono-residencial" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+52 55 1234 5678" title="Escribe un número de teléfono con clave de país." required />
               <label class="form-field" for="correo-residencial">Correo electrónico</label>
               <input id="correo-residencial" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required />
-              <p class="phone-consent-note">Tus datos de contacto se incluirán en el mensaje al taller. No se almacenan en esta página y podrás revisar el mensaje antes de enviarlo.</p>
-              <div class="quiz-actions"><button class="text-button quiz-back" type="button">← Anterior</button><button class="button button-residential" type="submit">Preparar WhatsApp <span aria-hidden="true">↗</span></button></div>
+              <div class="quote-consent"><label><input type="checkbox" name="consent" required /> SOLDANOR, responsable Celso David Benavidez Ochoa, Calle Ejidal 19995, Col. Sinaloa, Mazatlán, utilizará mis datos para atender esta cotización. Acepto el tratamiento y puedo limitarlo por correo a soldanor.admin@gmail.com. <a href="privacidad.html" target="_blank" rel="noopener">Consultar aviso de privacidad</a>.</label></div>
+              <div class="quote-honeypot" aria-hidden="true"><label>Sitio web <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="quiz-actions quote-buttons"><button class="text-button quiz-back" type="button">← Anterior</button><button class="button button-residential" type="submit" value="email">Enviar por correo <span aria-hidden="true">↗</span></button><button class="button button-outline quote-whatsapp" type="submit" value="whatsapp">Continuar a WhatsApp <span aria-hidden="true">↗</span></button></div>
             </fieldset>
             <p class="form-message" role="status" aria-live="polite"></p>
           </form>
@@ -160,9 +162,10 @@
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="index.html"><span class="brand-mark">TS</span><span>TALLER DE HERRERÍA Y SOLDADURA <span class="brand-light">INDUSTRIAL DEL NOROESTE</span></span></a>
-      <p>Taller del Noroeste · Celso David Benavidez Ochoa · Herrería arquitectónica</p>
+      <a class="brand" href="index.html" aria-label="SOLDANOR, inicio"><img class="soldanor-brand-logo" src="assets/soldanor-logo.svg" alt="SOLDANOR · Soldadura del Noroeste" /></a>
+      <p>SOLDANOR · Celso David Benavidez Ochoa · Herrería arquitectónica</p>
       <a href="index.html">Volver al inicio ↑</a>
+      <a href="privacidad.html">Aviso de privacidad</a>
     </footer>
     <div class="whatsapp-widget">
       <button class="whatsapp-trigger" type="button" aria-expanded="false" aria-controls="whatsapp-options">Hablemos de tu proyecto <span aria-hidden="true">＋</span></button>

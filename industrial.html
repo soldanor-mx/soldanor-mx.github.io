@@ -4,22 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101316" />
-    <meta name="description" content="Soldadura industrial TIG/GTAW y fabricación metálica con el Taller de Herrería y Soldadura Industrial del Noroeste, dirigido por Celso David Benavidez Ochoa." />
-    <title>Soldadura Industrial TIG/GTAW | Taller del Noroeste · Celso Benavidez Ochoa</title>
+    <meta name="description" content="Soldadura industrial TIG/GTAW y fabricación metálica con el SOLDANOR · Soldadura del Noroeste, dirigido por Celso David Benavidez Ochoa." />
+    <title>Soldadura Industrial TIG/GTAW | SOLDANOR · Celso Benavidez Ochoa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/soldanor-icon.png" />
     <link rel="stylesheet" href="styles.css" />
     <script src="business-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="page-industrial">
-    <div class="identity-bar"><span>Taller de Herrería y Soldadura Industrial del Noroeste</span><span>Dirigido por Celso David Benavidez Ochoa</span></div>
+    <div class="identity-bar"><span>SOLDANOR · Soldadura del Noroeste</span><span>Dirigido por Celso David Benavidez Ochoa</span></div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Taller de Herrería y Soldadura Industrial del Noroeste, inicio">
-        <span class="brand-mark" aria-hidden="true">TS</span>
-        <span>TALLER <span class="brand-light">DE SOLDADURA</span></span>
-      </a>
+      <a class="brand" href="index.html" aria-label="SOLDANOR, inicio"><img class="soldanor-brand-logo" src="assets/soldanor-logo.svg" alt="SOLDANOR · Soldadura del Noroeste" /></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
         <span></span><span></span>
       </button>
@@ -163,28 +161,34 @@
       <section class="industrial-form-section section-wrap" id="cotizar">
         <div class="section-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> SOLICITUD TÉCNICA B2B</p><h2>Hablemos de tu<br /><span>proyecto.</span></h2></div>
-          <p class="section-intro">Completa los datos para preparar una solicitud. No se almacenan ni se envían a un servidor; WhatsApp se abrirá solo si el taller configura su número oficial.</p>
+          <p class="section-intro">Completa los datos de tu proyecto y elige enviarnos la solicitud por correo o abrir WhatsApp con un mensaje preparado. No es una cotización automática.</p>
         </div>
         <form class="lead-form industrial-form" data-lead-form="industrial">
           <div class="form-field"><label for="empresa">Empresa / organización *</label><input id="empresa" name="empresa" autocomplete="organization" required /></div>
           <div class="form-field"><label for="contacto-industrial">Nombre de contacto *</label><input id="contacto-industrial" name="contacto" autocomplete="name" required /></div>
           <div class="form-field"><label for="telefono-industrial">Teléfono de contacto *</label><input id="telefono-industrial" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+52 55 1234 5678" required /></div>
           <div class="form-field"><label for="correo-industrial">Correo electrónico *</label><input id="correo-industrial" name="correo" type="email" autocomplete="email" placeholder="nombre@empresa.com" required /></div>
-          <div class="form-field"><label for="fiscal">RFC / ID fiscal (opcional)</label><input id="fiscal" name="fiscal" /></div>
+          
           <div class="form-field"><label for="tipo-obra">Tipo de obra o mantenimiento *</label><select id="tipo-obra" name="tipo" required><option value="">Selecciona una opción</option><option>Mantenimiento industrial</option><option>Fabricación y montaje</option><option>Reparación</option><option>Soldadura TIG / GTAW</option><option>Inspección o ensayo</option><option>Otro</option></select></div>
           <div class="form-field"><label for="materiales">Descripción del proyecto y especificaciones *</label><textarea id="materiales" name="materiales" rows="3" placeholder="Describe el trabajo, materiales, proceso, código, espesores o criterios de aceptación" required></textarea></div>
           <div class="form-field"><label for="fecha-limite">Fecha objetivo</label><input id="fecha-limite" name="fecha" type="date" /></div>
-          <div class="form-field file-field"><label for="planos">Planos o archivos (PDF, DWG, ZIP; máx. 25 MB)</label><input id="planos" name="planos" type="file" accept=".pdf,.dwg,.zip,application/pdf,application/zip" /><small class="file-status" aria-live="polite">Validación local únicamente. El archivo no se guarda ni se transmite.</small></div>
-          <button class="button button-industrial" type="submit">Solicitar cotización técnica formal <span aria-hidden="true">↗</span></button>
+          <p class="quote-note">Si tienes planos o archivos técnicos, podrás compartirlos directamente con el taller cuando te contacte. Esta solicitud no adjunta archivos.</p>
+          <div class="quote-consent">
+            <label><input type="checkbox" name="consent" required /> SOLDANOR, responsable Celso David Benavidez Ochoa, Calle Ejidal 19995, Col. Sinaloa, Mazatlán, utilizará mis datos para atender esta cotización. Acepto el tratamiento y puedo limitarlo por correo a soldanor.admin@gmail.com. <a href="privacidad.html" target="_blank" rel="noopener">Consultar aviso de privacidad</a>.</label>
+          </div>
+          <div class="quote-honeypot" aria-hidden="true"><label>Sitio web <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="quote-buttons"><button class="button button-industrial" type="submit" value="email">Enviar solicitud por correo <span aria-hidden="true">↗</span></button>
+            <button class="button button-outline" type="submit" value="whatsapp">Continuar a WhatsApp <span aria-hidden="true">↗</span></button></div>
           <p class="form-message" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="index.html" aria-label="Taller de Herrería y Soldadura Industrial del Noroeste, inicio"><span class="brand-mark">TS</span><span>TALLER <span class="brand-light">DE SOLDADURA</span></span></a>
-      <p>Taller del Noroeste · Celso David Benavidez Ochoa · División Industrial TIG / GTAW</p>
+      <a class="brand" href="index.html" aria-label="SOLDANOR, inicio"><img class="soldanor-brand-logo" src="assets/soldanor-logo.svg" alt="SOLDANOR · Soldadura del Noroeste" /></a>
+      <p>SOLDANOR · Celso David Benavidez Ochoa · División Industrial TIG / GTAW</p>
       <a href="index.html">Volver al inicio ↑</a>
+      <a href="privacidad.html">Aviso de privacidad</a>
     </footer>
     <div class="whatsapp-widget">
       <button class="whatsapp-trigger" type="button" aria-expanded="false" aria-controls="whatsapp-options">Contacto técnico <span aria-hidden="true">＋</span></button>

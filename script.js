@@ -1,7 +1,7 @@
 const businessConfig = window.BUSINESS_CONFIG;
-const businessName = "Taller de Herrería y Soldadura Industrial del Noroeste";
+const businessName = "SOLDANOR · Soldadura del Noroeste";
 const ownerName = "Celso David Benavidez Ochoa";
-const whatsappMessage = "El WhatsApp oficial aún no está configurado en business-config.js.";
+const whatsappMessage = "WhatsApp no está disponible temporalmente. Intenta de nuevo o usa el formulario por correo.";
 
 const getWhatsAppUrl = (number, message) => {
   const digits = String(number ?? "").replace(/\D/g, "");
@@ -212,73 +212,81 @@ document.querySelectorAll("[data-download]").forEach((button) => {
   });
 });
 
+// La solicitud de correo va al servidor; ningún secreto aparece en el navegador.
+const quoteRequestIds = new WeakMap();
+function makeQuote(form, kind) {
+  const f = new FormData(form);
+  const keys = kind === "industrial"
+    ? ["empresa", "contacto", "telefono", "correo", "tipo", "materiales", "fecha"]
+    : ["producto", "ubicacion", "descripcion", "nombre", "telefono", "correo"];
+  const fields = Object.fromEntries(keys.map(k => [k, String(f.get(k) || "").trim()]));
+  const fingerprint = JSON.stringify(fields);
+  let entry = quoteRequestIds.get(form);
+  if (!entry || entry.fingerprint !== fingerprint) {
+    entry = {fingerprint, id: crypto.randomUUID()};
+    quoteRequestIds.set(form, entry);
+  }
+  return {id:entry.id, kind, fields, consent:f.get("consent")==="on", website:String(f.get("website")||"")};
+}
+function quoteMessage(q) {
+  const f = q.fields;
+  return (q.kind === "industrial" ? [
+    `Hola, equipo de ${businessName}. Solicito una cotización técnica.`,
+    `Empresa: ${f.empresa}`, `Contacto: ${f.contacto}`, `Teléfono: ${f.telefono}`, `Correo: ${f.correo}`,
+    `Tipo de obra: ${f.tipo}`, `Descripción y especificaciones: ${f.materiales}`,
+    `Fecha objetivo: ${f.fecha || "Por definir"}`
+  ] : [
+    `Hola, equipo de ${businessName}. Me interesa cotizar un proyecto.`,
+    `Nombre: ${f.nombre}`, `Proyecto: ${f.producto}`, `Ubicación: ${f.ubicacion}`,
+    `Descripción: ${f.descripcion}`, `Teléfono: ${f.telefono}`, `Correo: ${f.correo}`
+  ]).join("\n");
+}
+function validPhone(input) {
+  const digits = input.value.replace(/\D/g, "");
+  input.setCustomValidity(digits.length<8 || digits.length>15 ? "Incluye la clave de país y un número de entre 8 y 15 dígitos." : "");
+  return input.reportValidity();
+}
+async function submitQuote(event, form, kind) {
+  event.preventDefault();
+  const message = form.querySelector(".form-message");
+  const phone = form.querySelector('[name="telefono"]');
+  if (!form.reportValidity() || !validPhone(phone)) return;
+  const mode = event.submitter?.value || "email";
+  const quote = makeQuote(form,kind);
+  if (!quote.consent) return;
+  if (mode === "whatsapp") {
+    const url = getWhatsAppUrl(businessConfig?.whatsapp?.[kind], quoteMessage(quote));
+    if (!url) {message.textContent=whatsappMessage; return;}
+    window.open(url,"_blank","noopener,noreferrer");
+    message.textContent="Mensaje preparado. Revísalo en WhatsApp y pulsa Enviar. No se ha enviado automáticamente.";
+    return;
+  }
+  const endpoint = businessConfig?.quoteEndpoint;
+  if (!endpoint) {message.textContent="El envío por correo aún no está configurado. Usa WhatsApp.";return;}
+  const buttons=Array.from(form.querySelectorAll('button[type="submit"]'));
+  buttons.forEach(b=>b.disabled=true);
+  message.textContent="Enviando solicitud…";
+  try {
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":businessConfig.quotePublishableKey},body:JSON.stringify(quote),signal:AbortSignal.timeout(20000)});
+    const result=await response.json().catch(()=>({}));
+    if(response.ok && result.email_sent===true) {
+      message.textContent=`Solicitud enviada por correo. Referencia: ${result.reference}. El taller revisará tu proyecto.`;
+      return;
+    }
+    if(response.ok && result.saved===true) {
+      message.textContent=`Solicitud registrada (referencia: ${result.reference}), pero no pudimos confirmar el correo. Contáctanos por WhatsApp para dar seguimiento.`;
+      return;
+    }
+    message.textContent=result.error || "No se pudo enviar la solicitud. Tus datos siguen en el formulario; puedes intentar de nuevo o usar WhatsApp.";
+  } catch (_) {
+    message.textContent="No pudimos confirmar el envío. Tus datos siguen en el formulario. Puedes reintentar o usar WhatsApp.";
+  } finally {buttons.forEach(b=>b.disabled=false);}
+}
 const industrialForm = document.querySelector('[data-lead-form="industrial"]');
 if (industrialForm instanceof HTMLFormElement) {
-  const fileInput = industrialForm.querySelector('input[type="file"]');
-  const fileStatus = industrialForm.querySelector(".file-status");
-  const formMessage = industrialForm.querySelector(".form-message");
-  const phoneInput = industrialForm.querySelector('[name="telefono"]');
-  const allowedExtensions = new Set(["pdf", "dwg", "zip"]);
-  const maxFileSize = 25 * 1024 * 1024;
-
-  phoneInput.addEventListener("input", () => {
-    const digits = phoneInput.value.replace(/\D/g, "");
-    phoneInput.setCustomValidity(
-      digits.length > 0 && (digits.length < 8 || digits.length > 15)
-        ? "Incluye la clave de país y un número de entre 8 y 15 dígitos."
-        : "",
-    );
-  });
-
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    if (!file) {
-      fileStatus.textContent = "Adjunto solo para validación local; no se envía al taller desde esta página.";
-      return;
-    }
-    const extension = file.name.split(".").pop()?.toLowerCase();
-    if (!allowedExtensions.has(extension)) {
-      fileInput.setCustomValidity("Selecciona un archivo PDF, DWG o ZIP.");
-      fileStatus.textContent = "Formato no admitido. Selecciona PDF, DWG o ZIP.";
-    } else if (file.size > maxFileSize) {
-      fileInput.setCustomValidity("El archivo supera el límite de 25 MB.");
-      fileStatus.textContent = "El archivo supera el límite de 25 MB.";
-    } else {
-      fileInput.setCustomValidity("");
-      fileStatus.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB. No se transferirá por WhatsApp.`;
-    }
-  });
-
-  industrialForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!industrialForm.reportValidity()) {
-      return;
-    }
-
-    const data = new FormData(industrialForm);
-    const message = [
-      `Hola ${ownerName}, vi la sección industrial de ${businessName} y me interesa solicitar una cotización técnica.`,
-      `Empresa: ${data.get("empresa")}`,
-      `Contacto: ${data.get("contacto")}`,
-      `Teléfono: ${data.get("telefono")}`,
-      `Correo: ${data.get("correo")}`,
-      `RFC / ID fiscal: ${data.get("fiscal") || "No indicado"}`,
-      `Tipo de obra: ${data.get("tipo")}`,
-      `Materiales / especificaciones: ${data.get("materiales") || "No indicados"}`,
-      `Fecha objetivo: ${data.get("fecha") || "Por definir"}`,
-      `Archivo seleccionado: ${fileInput.files?.[0]?.name || "Ninguno (adjuntar manualmente si aplica)"}`,
-    ].join("\n");
-    const url = getWhatsAppUrl(businessConfig?.whatsapp?.industrial, message);
-    if (!url) {
-      formMessage.textContent = `${whatsappMessage} La información ingresada permanece en este dispositivo.`;
-      return;
-    }
-
-    window.open(url, "_blank", "noopener,noreferrer");
-    formMessage.textContent = "Se preparó el mensaje en WhatsApp. Adjunta los planos manualmente si son necesarios.";
-  });
+  industrialForm.querySelector('[name="telefono"]').addEventListener("input",e=>e.target.setCustomValidity(""));
+  industrialForm.addEventListener("submit",event=>submitQuote(event,industrialForm,"industrial"));
 }
-
 const residentialForm = document.querySelector('[data-lead-form="residential"]');
 if (residentialForm instanceof HTMLFormElement) {
   const steps = Array.from(residentialForm.querySelectorAll(".quiz-step"));
@@ -319,34 +327,7 @@ if (residentialForm instanceof HTMLFormElement) {
   });
 
   residentialForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (currentStep !== steps.length - 1 || !steps[currentStep].reportValidity()) {
-      return;
-    }
-    const phoneDigits = phoneInput.value.replace(/\D/g, "");
-    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
-      phoneInput.setCustomValidity("Incluye la clave de país y un número de entre 8 y 15 dígitos.");
-      phoneInput.reportValidity();
-      return;
-    }
-    phoneInput.setCustomValidity("");
-
-    const data = new FormData(residentialForm);
-    const message = [
-      `Hola ${ownerName}, vi la sección residencial de ${businessName} y me interesa cotizar un proyecto.`,
-      `Nombre: ${data.get("nombre")}`,
-      `Proyecto: ${data.get("producto")}`,
-      `Ubicación: ${data.get("ubicacion")}`,
-      `Descripción: ${data.get("descripcion")}`,
-      `WhatsApp para responderme: ${data.get("telefono")}`,
-      `Correo: ${data.get("correo")}`,
-    ].join("\n");
-    const url = getWhatsAppUrl(businessConfig?.whatsapp?.residential, message);
-    if (!url) {
-      formMessage.textContent = `${whatsappMessage} No se ha enviado ni guardado el número que ingresaste.`;
-      return;
-    }
-    window.open(url, "_blank", "noopener,noreferrer");
-    formMessage.textContent = "Se preparó tu mensaje en WhatsApp. Revísalo y envíalo para solicitar respuesta; el precio se definirá tras revisar el proyecto.";
+    if (currentStep !== steps.length - 1) {event.preventDefault(); return;}
+    submitQuote(event,residentialForm,"residential");
   });
 }

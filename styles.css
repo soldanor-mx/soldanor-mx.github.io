@@ -615,3 +615,20 @@ h3 { letter-spacing: -.035em; }
   .residential-product-dialog > div { padding: 20px; }
   .residential-product-dialog > img { height: 260px; }
 }
+
+/* Solicitudes de cotización */
+.quote-consent,.quote-note,.quote-buttons{grid-column:1/-1}
+.quote-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.quote-consent{font-size:13px;line-height:1.6}
+.quote-consent label{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.quote-consent input[type=checkbox]{width:auto;margin:0;accent-color:#d9a649;flex-shrink:0}
+.quote-consent a{color:inherit;text-decoration:underline}
+.quote-buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quote-buttons button:disabled{opacity:.6;cursor:wait}
+.quote-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.residential-quiz .quote-consent{color:var(--residential-muted);margin-top:14px}
+.residential-quiz .quote-buttons .quote-whatsapp{border-color:#80643b;color:#674f30;background:transparent}
+@media(max-width:560px){.quote-buttons{flex-direction:column;align-items:stretch}.quote-buttons .button{width:100%;justify-content:center}.quote-consent,.quote-note,.quote-buttons{grid-column:auto}}
+
+/* Identidad SOLDANOR aprobada */
+.soldanor-brand-logo{width:190px;height:auto;display:block;flex:none}.site-footer .soldanor-brand-logo{width:150px}@media(max-width:780px){.soldanor-brand-logo{width:155px}}
