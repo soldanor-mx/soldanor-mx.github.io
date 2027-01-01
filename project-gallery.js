@@ -1,0 +1,29 @@
+const realProjects = {"porton": {"category": "portones", "title": "Portón levadizo automatizado", "tag": "ACCESOS", "details": "Fabricación e instalación de portón metálico de apertura automática, con perfiles metálicos y lámina calibre 18. Protección mediante primer anticorrosivo y acabado de esmalte negro mate.", "cover": 1, "labels": ["Estructura metálica en taller", "Colocación de láminas sobre el marco", "Panel en obra", "Instalación interior", "Portón cerrado durante la obra", "Portón en posición abierta", "Vista exterior durante la obra", "Apertura desde el interior", "Vista exterior", "Acabado oscuro", "Portón terminado", "Detalle lateral"], "photos": [{"src": "assets/proyectos/porton/11.jpg", "alt": "Portón terminado"}, {"src": "assets/proyectos/porton/01.jpg", "alt": "Estructura metálica en taller"}, {"src": "assets/proyectos/porton/02.jpg", "alt": "Colocación de láminas sobre el marco"}, {"src": "assets/proyectos/porton/03.jpg", "alt": "Panel en obra"}, {"src": "assets/proyectos/porton/04.jpg", "alt": "Instalación interior"}, {"src": "assets/proyectos/porton/05.jpg", "alt": "Portón cerrado durante la obra"}, {"src": "assets/proyectos/porton/06.jpg", "alt": "Portón en posición abierta"}, {"src": "assets/proyectos/porton/07.jpg", "alt": "Vista exterior durante la obra"}, {"src": "assets/proyectos/porton/08.jpg", "alt": "Apertura desde el interior"}, {"src": "assets/proyectos/porton/09.jpg", "alt": "Vista exterior"}, {"src": "assets/proyectos/porton/10.jpg", "alt": "Acabado oscuro"}, {"src": "assets/proyectos/porton/12.jpg", "alt": "Detalle lateral"}], "coverSrc": "assets/proyectos/porton/11.jpg", "coverAlt": "Portón terminado"}, "cochera": {"category": "cubiertas", "title": "Techo y plafón de cochera", "tag": "CUBIERTAS", "details": "Proceso de fabricación y montaje de estructura para cochera, cubierta de lámina y plafón con acabado tipo madera. Fotografías de la estructura, instalación parcial y acabado.", "cover": 1, "labels": ["Estructura de la cubierta", "Lámina e instalación interior", "Montaje parcial del plafón", "Plafón terminado", "Vista de cochera con plafón", "Detalle del plafón"], "photos": [{"src": "assets/proyectos/cochera/05.jpg", "alt": "Vista de cochera con plafón"}, {"src": "assets/proyectos/cochera/01.jpg", "alt": "Estructura de la cubierta"}, {"src": "assets/proyectos/cochera/02.jpg", "alt": "Lámina e instalación interior"}, {"src": "assets/proyectos/cochera/03.jpg", "alt": "Montaje parcial del plafón"}, {"src": "assets/proyectos/cochera/04.jpg", "alt": "Plafón terminado"}, {"src": "assets/proyectos/cochera/06.jpg", "alt": "Detalle del plafón"}], "coverSrc": "assets/proyectos/cochera/05.jpg", "coverAlt": "Vista de cochera con plafón"}, "gabinetes": {"category": "fabricacion", "title": "Gabinetes metálicos para boilers", "tag": "FABRICACIÓN A MEDIDA", "details": "Gabinetes metálicos para boilers Mirage: una configuración individual y otra para tres equipos, con vistas del proceso de fabricación, puertas abiertas y cerradas.", "cover": 1, "labels": ["Gabinete individual abierto", "Fabricación en taller", "Estructura en taller", "Gabinete triple abierto", "Gabinete triple cerrado"], "photos": [{"src": "assets/proyectos/gabinetes/05.jpg", "alt": "Gabinete triple cerrado"}, {"src": "assets/proyectos/gabinetes/01.jpg", "alt": "Gabinete individual abierto"}, {"src": "assets/proyectos/gabinetes/02.jpg", "alt": "Fabricación en taller"}, {"src": "assets/proyectos/gabinetes/03.jpg", "alt": "Estructura en taller"}, {"src": "assets/proyectos/gabinetes/04.jpg", "alt": "Gabinete triple abierto"}], "coverSrc": "assets/proyectos/gabinetes/05.jpg", "coverAlt": "Gabinete triple cerrado"}};
+
+(() => {
+ const dialog=document.querySelector('.real-project-dialog'); if(!dialog) return;
+ const img=dialog.querySelector('.real-project-figure img'), caption=dialog.querySelector('figcaption'),
+ title=dialog.querySelector('#real-project-title'), details=dialog.querySelector('.real-project-details'),
+ counter=dialog.querySelector('.real-project-count'), thumbs=dialog.querySelector('.real-project-thumbs');
+ let current=null, active=0, trigger=null;
+ function render() {
+  const photo=current.photos[active]; img.src=photo.src; img.alt=photo.alt; caption.textContent=photo.alt;
+  counter.textContent=(active+1)+' / '+current.photos.length;
+  [...thumbs.children].forEach((b,i)=>b.setAttribute('aria-current',i===active?'true':'false'));
+ }
+ function step(n){ if(current){ active=(active+n+current.photos.length)%current.photos.length;render();} }
+ document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',()=>{
+  current=realProjects[card.dataset.project]; if(!current)return;
+  active=current.cover-1; trigger=card; title.textContent=current.title;details.textContent=current.details;
+  thumbs.replaceChildren();
+  current.photos.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver foto '+(i+1)+': '+photo.alt);const pic=document.createElement('img');pic.src=photo.src;pic.alt='';pic.loading='lazy';b.append(pic);b.addEventListener('click',()=>{active=i;render();});thumbs.append(b);});
+  render();dialog.showModal();
+ }));
+ dialog.querySelector('.real-project-close').addEventListener('click',()=>dialog.close());
+ dialog.querySelector('[data-gallery-prev]').addEventListener('click',()=>step(-1));
+ dialog.querySelector('[data-gallery-next]').addEventListener('click',()=>step(1));
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+ dialog.querySelector('.real-project-footer a').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
+})();

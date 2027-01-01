@@ -1,6 +1,6 @@
 const businessConfig = window.BUSINESS_CONFIG;
 const businessName = "SOLDANOR · Soldadura del Noroeste";
-const ownerName = "Celso David Benavidez Ochoa";
+const ownerName = "Celso David Benavidez";
 const whatsappMessage = "WhatsApp no está disponible temporalmente. Intenta de nuevo o usa el formulario por correo.";
 
 const getWhatsAppUrl = (number, message) => {
@@ -60,8 +60,8 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
     const type = link.dataset.whatsapp;
     const number = businessConfig?.whatsapp?.[type];
     const greeting = type === "residential"
-      ? `Hola ${ownerName}, vi la sección residencial de ${businessName} y me interesa cotizar un proyecto de herrería para mi hogar.`
-      : `Hola ${ownerName}, vi la sección industrial de ${businessName} y me interesa consultar un servicio de soldadura.`;
+      ? `Hola ${ownerName}, vi la sección residencial de ${businessName} y me gustaría hacer una consulta.`
+      : `Hola ${ownerName}, vi la sección industrial de ${businessName} y me gustaría consultar un servicio de soldadura.`;
     const url = getWhatsAppUrl(number, greeting);
     if (!url) {
       const message = link.closest(".whatsapp-widget")?.querySelector(".whatsapp-message");
